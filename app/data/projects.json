@@ -1,27 +1,37 @@
 [
   {
-    "name": "zzimmandu",
+    "id": "zzimmandu",
+    "name": "Zzimmandu",
     "desc": "Place Wishlist & Visit Tracking Web App",
-    "date": "Present"
+    "date": "Present",
+    "intro": "Zzimmandu is a web application."
   },
   {
-    "name": "chi-go",
-    "desc": "Park Golf Mobile App For Older Adults",
-    "date": "Dec 2026"
+    "id": "chi-go",
+    "name": "Chi-GO",
+    "desc": "Mobile Park Golf App For Older Adults",
+    "date": "Dec 2026",
+    "intro": "Chi-GO is a mobile application."
   },
   {
-    "name": "teammaw",
+    "id": "teammaw",
+    "name": "TEAMMAW",
     "desc": "Pokémon Champions Team Sharing Web App",
-    "date": "Jul 2026"
+    "date": "Jul 2026",
+    "intro": "TEAMMAW is a web application."
   },
   {
-    "name": "growve",
-    "desc": "Emotional Companion Plant-Care Mobile App",
-    "date": "Jul 2026"
+    "id": "growve",
+    "name": "Growve",
+    "desc": "Emotional Plant-Care Mobile App",
+    "date": "Jul 2026",
+    "intro": "Growve is a mobile application."
   },
   {
-    "name": "defapi",
+    "id": "defapi",
+    "name": "defAPI",
     "desc": "AI Code Security Analysis Web App",
-    "date": "Dec 2025"
+    "date": "Dec 2025",
+    "intro": "defAPI is a web application."
   }
 ]

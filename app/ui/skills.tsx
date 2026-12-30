@@ -3,40 +3,31 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 
+const skills = [
+  { name: "JavaScript", src: "javascript.svg" },
+  { name: "TypeScript", src: "typescript.svg" },
+  { name: "React", src: "react.svg" },
+  { name: "React Router", src: "react-router.svg" },
+  { name: "Next.js", src: "nextjs.svg" },
+  { name: "Tailwind", src: "tailwind.svg" },
+  { name: "Motion", src: "motion.svg" },
+  { name: "Prisma", src: "prisma.svg" },
+  { name: "Vercel", src: "vercel.svg" },
+  { name: "Figma", src: "figma.svg" },
+];
+
+const learning = [
+  { name: "Three.js", src: "threejs.svg" },
+  { name: "GSAP", src: "gsap.svg" },
+  { name: "Electron", src: "electron.svg" },
+];
+
 export default function Skills() {
-  return (
-    <>
-      <section className="flex flex-col gap-2">
-        <p className="text-sm font-light uppercase">Skills</p>
-        <div className="flex w-full flex-wrap gap-4">
-          <Skill name="JavaScript" src="javascript.svg" />
-          <Skill name="TypeScript" src="typescript.svg" />
-          <Skill name="React" src="react.svg" />
-          <Skill name="React Router" src="react-router.svg" />
-          <Skill name="Next.js" src="nextjs.svg" />
-          <Skill name="Tailwind" src="tailwind.svg" />
-          <Skill name="Motion" src="motion.svg" />
-          <Skill name="Prisma" src="prisma.svg" />
-          <Skill name="Neon" src="neon.svg" />
-          <Skill name="Vercel" src="vercel.svg" />
-          <Skill name="Figma" src="figma.svg" />
-        </div>
-      </section>
-
-      <section className="flex flex-col gap-2">
-        <p className="text-sm font-light uppercase">Learning</p>
-        <div className="flex w-full flex-wrap gap-4">
-          <Skill name="Three.js" src="threejs.svg" />
-          <Skill name="GSAP" src="gsap.svg" />
-        </div>
-      </section>
-    </>
-  );
-}
-
-function Skill({ name = "Skill", src = "" }) {
-  const [hovered, setHovered] = useState(false);
-  const [clicked, setClicked] = useState(false);
+  // State lifted from each Skill to this parent: siblings can't coordinate
+  // on their own, so the common parent owns it. Each state holds at most
+  // one skill name, which guarantees at most one visible tooltip.
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [clicked, setClicked] = useState<string | null>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -45,20 +36,78 @@ function Skill({ name = "Skill", src = "" }) {
     };
   }, []);
 
-  function showTooltip() {
-    setClicked(true);
+  function clickSkill(name: string) {
+    setClicked(name);
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    timeoutRef.current = setTimeout(() => setClicked(false), 1000);
+    timeoutRef.current = setTimeout(() => setClicked(null), 1000);
   }
 
-  const show = hovered || clicked;
+  function hoverSkill(name: string) {
+    setHovered(name);
+    // Hovering takes over and dismisses any click-pinned tooltip, so a
+    // pinned tooltip never "jumps back" when the mouse leaves another icon.
+    setClicked(null);
+  }
 
+  // A single active name — hover wins over click — means only one tooltip
+  // can be present across both rows at any moment.
+  const active = hovered ?? clicked;
+
+  const renderIcons = (items: { name: string; src: string }[]) => (
+    <div className="flex w-full flex-wrap gap-4">
+      {items.map((s) => (
+        <Skill
+          key={s.name}
+          name={s.name}
+          src={s.src}
+          show={active === s.name}
+          onHoverStart={() => hoverSkill(s.name)}
+          onHoverEnd={() => setHovered(null)}
+          onClick={() => clickSkill(s.name)}
+        />
+      ))}
+    </div>
+  );
+
+  return (
+    <>
+      <section className="flex flex-col gap-2">
+        <p className="text-sm font-light uppercase">Skills</p>
+        {renderIcons(skills)}
+      </section>
+
+      <section className="flex flex-col gap-2">
+        <p className="text-sm font-light uppercase">Learning</p>
+        {renderIcons(learning)}
+      </section>
+    </>
+  );
+}
+
+type SkillProps = {
+  name: string;
+  src: string;
+  show: boolean;
+  onHoverStart: () => void;
+  onHoverEnd: () => void;
+  onClick: () => void;
+};
+
+// Presentational now: all state and timers live in the parent.
+function Skill({
+  name,
+  src,
+  show,
+  onHoverStart,
+  onHoverEnd,
+  onClick,
+}: SkillProps) {
   return (
     <div
       className="relative"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onClick={showTooltip}
+      onMouseEnter={onHoverStart}
+      onMouseLeave={onHoverEnd}
+      onClick={onClick}
     >
       <Image
         src={`/skills/${src}`}

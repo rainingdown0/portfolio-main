@@ -28,7 +28,7 @@ export default function DraggableImage({
       // stiffness 300), so the return visibly bounces. Lower damping =
       // more wobble; higher stiffness = faster snap. Defaults (200/40)
       // are overdamped — no bounce at all.
-      dragTransition={{ bounceStiffness: 1600, bounceDamping: 10 }}
+      dragTransition={{ bounceStiffness: 1000, bounceDamping: 10 }}
       className="z-20 w-fit cursor-grab touch-none active:cursor-grabbing"
     >
       <Image

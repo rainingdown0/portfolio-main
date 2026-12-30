@@ -36,7 +36,7 @@ export default function Projects() {
   return (
     <motion.div
       id="projects-panel"
-      className="bg-foreground text-background fixed top-0 right-0 z-30 flex h-svh w-full flex-col md:w-lg"
+      className="fixed top-0 right-0 z-30 flex h-svh w-full flex-col bg-neutral-900 md:w-lg"
       initial={false}
       animate={{ x: isOpen ? "0%" : "100%" }}
       transition={{ type: "spring", bounce: 0 }}
@@ -46,19 +46,27 @@ export default function Projects() {
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
         aria-controls="projects-panel"
-        className="group text-foreground absolute right-full cursor-pointer p-6 text-sm font-light uppercase mix-blend-difference"
+        className="group text-foreground absolute right-full cursor-pointer p-6 text-sm font-bold uppercase mix-blend-difference"
       >
         <span className={underlineHover}>Projects</span>
       </button>
       <button
         onClick={() => setIsOpen(false)}
-        className="group w-fit cursor-pointer p-6 text-sm font-light uppercase"
+        className="group w-fit cursor-pointer p-6 text-sm font-bold uppercase"
       >
         <span className={underlineHover}>Close</span>
       </button>
       <div className="flex min-h-0 w-full flex-1 flex-col overflow-y-scroll overscroll-contain">
         {projects.map((p) => (
-          <Project key={p.name} {...p} />
+          <Project
+            key={p.id}
+            {...p}
+            onSelect={() => {
+              // Small screens: the panel covers everything, so close it after
+              // choosing a project. Large screens: the drawer stays open.
+              if (window.matchMedia(FULL_SCREEN_QUERY).matches) setIsOpen(false);
+            }}
+          />
         ))}
       </div>
     </motion.div>
@@ -66,17 +74,24 @@ export default function Projects() {
 }
 
 function Project({
+  id = "#",
   name = "project",
   desc = "Project Description",
   date = "Project Date",
+  onSelect = () => {},
 }) {
   const router = useRouter();
+
+  function handleClick() {
+    onSelect();
+    router.push(`/projects/${id}`);
+  }
 
   return (
     <motion.div
       initial="rest"
       whileHover="hover"
-      onClick={() => router.push(`/projects/${name}`)}
+      onClick={handleClick}
       className="flex w-full shrink-0 cursor-pointer flex-col p-6"
     >
       <motion.div
