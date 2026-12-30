@@ -39,9 +39,25 @@ export default function ProjectDetails({
       </button>
       <main className="flex max-w-3xl min-w-0 flex-1 flex-col px-8 py-16">
         <section className="flex flex-col gap-4">
-          <h1 className="group w-fit cursor-pointer text-5xl font-bold">
-            <span className={underlineHover}>{project.name}</span>
-          </h1>
+          <div>
+            <p className="text-sm">
+              {project.startDate} - {project.endDate}
+            </p>
+            <h1 className="group w-fit cursor-pointer text-5xl font-bold">
+              <a href={project.link} target="_blank" className={underlineHover}>
+                {project.name}
+              </a>
+            </h1>
+          </div>
+          <div className="flex flex-wrap gap-4">
+            <p className="bg-foreground text-background w-fit rounded-full px-4 py-2 text-sm font-medium">
+              {project.teamSize > 1 ? `Team of ${project.teamSize}` : "Solo"}
+            </p>
+            <p className="bg-foreground text-background flex w-fit gap-2 rounded-full px-4 py-2 text-sm">
+              <span className="font-medium">Role</span>
+              <span>{project.role}</span>
+            </p>
+          </div>
           <Image
             src={`/projects/${id}/cover.png`}
             alt="Cover Image"
@@ -50,7 +66,7 @@ export default function ProjectDetails({
             loading="eager"
             className="h-auto w-full rounded-lg"
           />
-          <p className="text-lg font-medium">{project.intro}</p>
+          <p className="text-lg font-medium">{project.desc}</p>
         </section>
       </main>
     </>

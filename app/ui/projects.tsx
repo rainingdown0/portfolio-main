@@ -64,7 +64,8 @@ export default function Projects() {
             onSelect={() => {
               // Small screens: the panel covers everything, so close it after
               // choosing a project. Large screens: the drawer stays open.
-              if (window.matchMedia(FULL_SCREEN_QUERY).matches) setIsOpen(false);
+              if (window.matchMedia(FULL_SCREEN_QUERY).matches)
+                setIsOpen(false);
             }}
           />
         ))}
@@ -75,9 +76,9 @@ export default function Projects() {
 
 function Project({
   id = "#",
-  name = "project",
-  desc = "Project Description",
-  date = "Project Date",
+  name = "Project",
+  shortDesc = "Project Description",
+  endDate = "End Date",
   onSelect = () => {},
 }) {
   const router = useRouter();
@@ -95,14 +96,14 @@ function Project({
       className="flex w-full shrink-0 cursor-pointer flex-col p-6"
     >
       <motion.div
-        variants={{ rest: { x: 0 }, hover: { x: "2%" } }}
+        variants={{ rest: { x: 0 }, hover: { x: "3%" } }}
         transition={{ type: "spring", bounce: 0.3, duration: 0.3 }}
       >
         <div className="flex items-start justify-between gap-0.5">
           <h4 className="truncate text-xl font-bold uppercase">{name}</h4>
-          <p className="text-xs whitespace-nowrap">{date}</p>
+          <p className="text-xs whitespace-nowrap">{endDate}</p>
         </div>
-        <p className="truncate text-sm">{desc}</p>
+        <p className="truncate text-sm">{shortDesc}</p>
       </motion.div>
     </motion.div>
   );

@@ -2,36 +2,56 @@
   {
     "id": "zzimmandu",
     "name": "Zzimmandu",
-    "desc": "Place Wishlist & Visit Tracking Web App",
-    "date": "Present",
-    "intro": "Zzimmandu is a web application."
+    "desc": "Zzimmandu is a web application for saving places you want to visit and tracking which ones you have been to.",
+    "shortDesc": "Place Wishlist & Visit Tracking Web App",
+    "startDate": "Dec 2026",
+    "endDate": "Jan 2027",
+    "teamSize": 2,
+    "role": "Frontend, UI/UX Design",
+    "link": "https://github.com/ZZimandu/zzimmandu-frontend"
   },
   {
     "id": "chi-go",
     "name": "Chi-GO",
-    "desc": "Mobile Park Golf App For Older Adults",
-    "date": "Dec 2026",
-    "intro": "Chi-GO is a mobile application."
+    "desc": "Chi-GO is a mobile app for park golf designed for older adults with features such as voice-controlled score recording.",
+    "shortDesc": "Mobile Park Golf App For Older Adults",
+    "startDate": "Aug 2026",
+    "endDate": "Dec 2026",
+    "teamSize": 5,
+    "role": "UI/UX Design",
+    "link": "https://www.figma.com/design/OtHsiv8ZKWuxvVJGf8UTow/%EC%B9%98GO?node-id=1-3&t=4jbcs2obkVt9mqtS-1"
   },
   {
     "id": "teammaw",
     "name": "TEAMMAW",
-    "desc": "Pokémon Champions Team Sharing Web App",
-    "date": "Jul 2026",
-    "intro": "TEAMMAW is a web application."
+    "desc": "TEAMMAW is a web application for sharing your battle teams in Pokémon Champions.",
+    "shortDesc": "Pokémon Champions Team Sharing Web App",
+    "startDate": "May 2026",
+    "endDate": "Jul 2026",
+    "teamSize": 1,
+    "role": "Planning, Full-stack, UI/UX Design",
+    "link": "https://github.com/rainingdown0/teammaw"
   },
   {
     "id": "growve",
     "name": "Growve",
-    "desc": "Emotional Plant-Care Mobile App",
-    "date": "Jul 2026",
-    "intro": "Growve is a mobile application."
+    "desc": "Growve is a mobile plant-care app built around growth journals that help you form an emotional connection with your plants.",
+    "shortDesc": "Emotional Plant-Care Mobile App",
+    "startDate": "Mar 2026",
+    "endDate": "Jul 2026",
+    "teamSize": 4,
+    "role": "Planning, UI/UX Design",
+    "link": "https://www.figma.com/design/at7iyYqisnjLMIq9ef3VpE/Growve?node-id=0-1&t=O0rbXeM5AFNN3gl4-1"
   },
   {
     "id": "defapi",
     "name": "defAPI",
-    "desc": "AI Code Security Analysis Web App",
-    "date": "Dec 2025",
-    "intro": "defAPI is a web application."
+    "desc": "defAPI is a web service that takes your code and returns an AI-powered security vulnerability analysis.",
+    "shortDesc": "AI Code Security Analysis Web App",
+    "startDate": "Oct 2025",
+    "endDate": "Dec 2025",
+    "teamSize": 4,
+    "role": "Frontend, UI/UX Design",
+    "link": "https://github.com/siljigja/frontend"
   }
 ]

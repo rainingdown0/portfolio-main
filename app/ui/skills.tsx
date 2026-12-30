@@ -19,7 +19,9 @@ const skills = [
 const learning = [
   { name: "Three.js", src: "threejs.svg" },
   { name: "GSAP", src: "gsap.svg" },
+  { name: "Vitest", src: "vitest.svg" },
   { name: "Electron", src: "electron.svg" },
+  { name: "NestJS", src: "nestjs.svg" },
 ];
 
 export default function Skills() {
@@ -72,12 +74,12 @@ export default function Skills() {
   return (
     <>
       <section className="flex flex-col gap-2">
-        <p className="text-sm font-light uppercase">Skills</p>
+        <p className="text-sm font-bold uppercase">Skills</p>
         {renderIcons(skills)}
       </section>
 
       <section className="flex flex-col gap-2">
-        <p className="text-sm font-light uppercase">Learning</p>
+        <p className="text-sm font-bold uppercase">Learning</p>
         {renderIcons(learning)}
       </section>
     </>

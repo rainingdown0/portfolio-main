@@ -25,7 +25,7 @@ export default function Home() {
         <Skills />
       </div>
       <About />
-      <div className="flex flex-col px-8 py-16">main project</div>
+      {/* <div className="flex flex-col px-8 py-16">main project</div> */}
     </main>
   );
 }
